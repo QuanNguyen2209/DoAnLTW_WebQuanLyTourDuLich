@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Anneiry</title>
+
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <header>
+        <!-- Đặt menu, logo, thanh điều hướng ở đây nếu có -->
+    </header>
+
+    <main role="main">
+        @RenderBody()   <!-- 💡 BẮT BUỘC có dòng này -->
+    </main>
+
+    <footer>
+        © 2025 TravelX. Thiết kế mẫu trang chủ.
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
