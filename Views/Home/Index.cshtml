@@ -1,125 +1,39 @@
 ﻿@{
+    // Thiết lập tiêu đề trang cho ASP.NET MVC/Razor
     ViewData["Title"] = "Trang chủ";
 }
-<!-- ==================== HEADER ==================== -->
-<header>
-    <div class="container">
-        <nav>
-            <div class="logo"><a href="#"><span>A</span>nneiry</a></div>
-            <div class="nav-right">
-                <div class="nav-links">
-                    <a href="#tour">Tour</a>
-                    <a href="#care">Chăm sóc KH</a>
-                    <a href="#reviews">Đánh giá</a>
-                    <a href="#destinations">Điểm đến</a>
-                </div>
-                <!-- Góc phải trên cùng: Login & Register -->
-                <div class="auth">
-                    <a id="btnLogin" role="button" href="javascript:void(0)" class="btn">Đăng nhập</a>
-                    <a id="btnRegister" role="button" href="javascript:void(0)" class="btn">Đăng ký</a>
-                </div>
-            </div>
-        </nav>
-    </div>
-</header>
-
-<!-- ==================== HERO ==================== -->
+@*{{-- 2. KHU VỰC HERO --}}*@
 <section class="hero">
     <div class="container hero-inner">
+        @*{{-- Tiêu đề này sẽ được JavaScript đổi khi người dùng đăng nhập --}}*@
         <h1 class="fadeup">Khám phá thế giới của bạn</h1>
         <p class="fadeup">Tìm kiếm tour mơ ước – đặt chỗ nhanh, trải nghiệm mượt mà.</p>
-        <!-- Thanh tìm kiếm ở giữa màn hình -->
         <form class="searchbar fadeup" action="#tour" method="get">
             <input type="search" name="q" placeholder="Tìm tour, điểm đến, hoạt động..." aria-label="Ô tìm kiếm" />
             <button type="submit">Tìm kiếm</button>
         </form>
 
-        <!-- HERO GALLERY: Dãy hình ảnh địa điểm đẹp, chạy từ trái qua phải (auto, không thể dừng) -->
-        <!-- ===== HERO GALLERY (AUTO-VÒNG, KHÔNG DỪNG) ===== -->
         <div class="hero-gallery" aria-hidden="true">
             <div class="hero-track">
-                <!-- Lần 1 -->
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/halong-hero.jpg")" alt="Vịnh Hạ Long" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/danang-hero.jpg")" alt="Đà Nẵng" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/phuquoc-hero.jpg")" alt="Phú Quốc" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/dalat-hero.jpg")" alt="Đà Lạt" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/nhatrang-hero.jpg")" alt="Nha Trang" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/hoian-hero.jpg")" alt="Hội An" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/sapa-hero.jpg")" alt="Sa Pa" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/hagiang-hero.jpg")" alt="Hà Giang" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/phongnha-hero.jpg")" alt="Phong Nha – Kẻ Bàng" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/muine-hero.jpg")" alt="Mũi Né" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/hue-hero.jpg")" alt="Huế" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/cantho-hero.jpg")" alt="Cần Thơ" />
-                </figure>
-
-                <!-- Lần 2 (bản sao) để chạy vòng mượt -->
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/halong-hero.jpg")" alt="Vịnh Hạ Long" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/danang-hero.jpg")" alt="Đà Nẵng" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/phuquoc-hero.jpg")" alt="Phú Quốc" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/dalat-hero.jpg")" alt="Đà Lạt" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/nhatrang-hero.jpg")" alt="Nha Trang" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/hoian-hero.jpg")" alt="Hội An" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/sapa-hero.jpg")" alt="Sa Pa" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/hagiang-hero.jpg")" alt="Hà Giang" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/phongnha-hero.jpg")" alt="Phong Nha – Kẻ Bàng" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/muine-hero.jpg")" alt="Mũi Né" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/hue-hero.jpg")" alt="Huế" />
-                </figure>
-                <figure class="hero-card">
-                    <img src="@Url.Content("~/Content/images/cantho-hero.jpg")" alt="Cần Thơ" />
-                </figure>
+                @*{{-- Danh sách ảnh Hero (Đã được nhân đôi trong JS để tạo hiệu ứng cuộn vô hạn) --}}*@
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/halong-hero.jpg")" alt="Vịnh Hạ Long" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/danang-hero.jpg")" alt="Đà Nẵng" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/phuquoc-hero.jpg")" alt="Phú Quốc" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/dalat-hero.jpg")" alt="Đà Lạt" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/nhatrang-hero.jpg")" alt="Nha Trang" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/hoian-hero.jpg")" alt="Hội An" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/sapa-hero.jpg")" alt="Sa Pa" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/hagiang-hero.jpg")" alt="Hà Giang" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/phongnha-hero.jpg")" alt="Phong Nha – Kẻ Bàng" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/muine-hero.jpg")" alt="Mũi Né" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/hue-hero.jpg")" alt="Huế" /> </figure>
+                <figure class="hero-card"> <img src="@Url.Content("~/Content/images/cantho-hero.jpg")" alt="Cần Thơ" /> </figure>
             </div>
         </div>
     </div>
-    </div>
 </section>
 
-<!-- ==================== TOUR: Đi & Đến (tự nhập) ==================== -->
+@*{{-- 3. SECTION TÌM TOUR --}}*@
 <section id="tour" class="section">
     <div class="container">
         <h2>Tìm & đặt tour</h2>
@@ -146,93 +60,81 @@
     </div>
 </section>
 
-<!-- ==================== DESTINATIONS (moved under Tour) ==================== -->
-<<section id="destinations" class="section destinations">
+@*{{-- 4. SECTION ĐIỂM ĐẾN NỔI BẬT --}}*@
+<section id="destinations" class="section destinations">
     <div class="container">
         <h2>Giới thiệu điểm đến nổi bật</h2>
         <p class="lead">Kéo sang phải để xem hết các địa điểm (đến cuối danh sách).</p>
 
+        @*{{-- Scroll ngang có hỗ trợ kéo chuột trong JS --}}*@
         <div class="dest-scroll" id="destScroll">
             <div class="dest-strip">
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/ha-long.jpg")" alt="Vịnh Hạ Long" /></div>
                     <h3>Vịnh Hạ Long</h3>
                     <p class="small">Kỳ quan thiên nhiên UNESCO nổi tiếng thế giới.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/sapa.jpg")" alt="Sa Pa" /></div>
                     <h3>Sa Pa</h3>
                     <p class="small">Sương mù, ruộng bậc thang, Fansipan hùng vĩ.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/da-nang.jpg")" alt="Đà Nẵng" /></div>
                     <h3>Đà Nẵng</h3>
                     <p class="small">Cầu Rồng, Bà Nà Hills, biển Mỹ Khê.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/phu-quoc.jpg")" alt="Phú Quốc" /></div>
                     <h3>Phú Quốc</h3>
                     <p class="small">Nước biển xanh ngọc, hoàng hôn đắt giá.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/da-lat.jpg")" alt="Đà Lạt" /></div>
                     <h3>Đà Lạt</h3>
                     <p class="small">Thành phố ngàn hoa, không khí se lạnh.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/nha-trang.jpg")" alt="Nha Trang" /></div>
                     <h3>Nha Trang</h3>
                     <p class="small">Vịnh đẹp, lặn ngắm san hô, hải sản tươi.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/hue.jpg")" alt="Huế" /></div>
                     <h3>Huế</h3>
                     <p class="small">Kinh thành, lăng tẩm, dòng Hương thơ mộng.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/hoi-an.jpg")" alt="Hội An" /></div>
                     <h3>Hội An</h3>
                     <p class="small">Phố cổ đèn lồng, ẩm thực miền Trung.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/ha-giang.jpg")" alt="Hà Giang" /></div>
                     <h3>Hà Giang</h3>
                     <p class="small">Đèo Mã Pì Lèng, cao nguyên đá Đồng Văn.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/phong-nha.jpg")" alt="Phong Nha – Kẻ Bàng" /></div>
                     <h3>Phong Nha – Kẻ Bàng</h3>
                     <p class="small">Hệ thống hang động kỳ vĩ, sông ngầm.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/mui-ne.jpg")" alt="Mũi Né" /></div>
                     <h3>Mũi Né</h3>
                     <p class="small">Đồi cát bay, làng chài, nước mắm Phan Thiết.</p>
                 </article>
-
                 <article class="card dest-card">
                     <div class="thumb"><img src="@Url.Content("~/Content/images/can-tho.jpg")" alt="Cần Thơ" /></div>
                     <h3>Cần Thơ</h3>
                     <p class="small">Chợ nổi Cái Răng, miệt vườn Tây Đô.</p>
                 </article>
-
             </div>
         </div>
-        <!-- IMAGE REQUIRED: thêm ảnh vào thư mục /Content/images/ -->
     </div>
 </section>
-<!-- ==================== CUSTOMER CARE ==================== -->
+
+@*{{-- 5. SECTION CHĂM SÓC KHÁCH HÀNG --}}*@
 <section id="care" class="section">
     <div class="container">
         <h2>Chăm sóc khách hàng</h2>
@@ -274,7 +176,7 @@
     </div>
 </section>
 
-<!-- ==================== REVIEWS / FEEDBACK ==================== -->
+@*{{-- 6. SECTION ĐÁNH GIÁ --}}*@
 <section id="reviews" class="section">
     <div class="container">
         <h2>Feedback & đánh giá</h2>
@@ -297,17 +199,21 @@
 </section>
 
 
-<!-- ===== AUTH MODALS (LOGIN / REGISTER) ===== -->
+-- 7. MODAL ĐĂNG NHẬP (LÔI CỦA BẠN ĐÃ ĐƯỢC SỬA: CHỈ GIỮ LẠI MỘT PHIÊN BẢN DUY NHẤT VỚI RAZOR ACTION)
 <div class="modal" id="loginModal" aria-hidden="true">
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
         <header>
             <h3 id="loginTitle">Đăng nhập</h3>
             <button class="btn-ghost" type="button" data-close>&times;</button>
         </header>
-        <form class="body form-auth" action="/login" method="post" novalidate>
+
+        @*{{-- ĐÃ SỬA: action="Login, Home" và THÊM @Html.AntiForgeryToken() --}}*@
+        <form class="body form-auth" action="@Url.Action("Login", "Home")" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
             <div class="field">
                 <label for="loginEmail">Email hoặc Tên đăng nhập</label>
-                <input id="loginEmail" name="email" type="text" required placeholder="you@example.com" />
+                <input id="loginEmail" name="username" type="text" required placeholder="you@example.com" />
             </div>
             <div class="field">
                 <label for="loginPassword">Mật khẩu</label>
@@ -323,6 +229,7 @@
     </div>
 </div>
 
+@*{{-- 8. MODAL ĐĂNG KÝ --}}*@
 <div class="modal" id="registerModal" aria-hidden="true">
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
         <header>
@@ -330,6 +237,10 @@
             <button class="btn-ghost" type="button" data-close>&times;</button>
         </header>
         <form class="body form-auth" id="registerForm" action="/Home/Register" method="post" novalidate>
+
+            @* >> THÊM DÒNG NÀY << *@
+            @Html.AntiForgeryToken()
+
             <div class="field">
                 <label for="regName">Họ và tên</label>
                 <input id="regName" name="fullName" type="text" required placeholder="Nguyễn Văn A" />
@@ -361,15 +272,14 @@
         </form>
     </div>
 </div>
-
-<footer>
-    <div class="container">
-        © 2025 TravelX. Thiết kế mẫu trang chủ (HTML + CSS thuần). <!-- GHI CHÚ: Kết nối chức năng thực tế cần backend / JS. -->
-    </div>
-</footer>
+@*{{-- 9. PHẦN SCRIPTS JAVASCRIPT --}}*@
 @section Scripts {
+    @* ================================================== *@
+    @* ===== 3. CÁC SCRIPTS KHÁC (GIỮ NGUYÊN) ===== *@
+    @* ================================================== *@
+
+    @*{{-- Drag-to-scroll cho Destinations --}}*@
     <script>
-        // Drag-to-scroll (no auto-run) for Destinations
         (function () {
             const scroller = document.getElementById('destScroll');
             if (!scroller) return;
@@ -386,42 +296,43 @@
             scroller.addEventListener('pointercancel', end);
         })();
     </script>
+
+    @*{{-- HERO AUTO SCROLLER --}}*@
     <script>
-        /* ===== HERO AUTO SCROLLER (auto vòng vô hạn, transform-based, ảnh full-bleed) ===== */
         (function () {
             const gallery = document.querySelector('.hero-gallery');
             const track = document.querySelector('.hero-track');
             if (!gallery || !track) return;
 
-            // Nếu chưa có bản sao, nhân đôi nội dung để lặp mượt
+            // Nhân đôi nội dung để lặp mượt
             if (!track.dataset.cloned) {
                 track.innerHTML = track.innerHTML + track.innerHTML;
                 track.dataset.cloned = 'true';
             }
 
-            let halfWidth = 1; // 1 dải (chưa nhân)
+            let halfWidth = 1;
             function compute() {
-                // dùng getBoundingClientRect để tin cậy sau khi ảnh load
                 halfWidth = Math.max(1, track.scrollWidth / 2);
             }
             compute();
             window.addEventListener('load', compute);
             window.addEventListener('resize', () => requestAnimationFrame(compute));
 
-            let x = 0;                 // vị trí dịch chuyển hiện tại
-            const SPEED = 0.28;        // px/frame ~ 17px/s (vừa phải)
+            let x = 0;
+            const SPEED = 0.28;
 
             function step() {
                 x += SPEED;
-                if (x >= halfWidth) x -= halfWidth; // quấn vòng liền mạch
+                if (x >= halfWidth) x -= halfWidth;
                 track.style.transform = `translateX(${-x}px)`;
                 requestAnimationFrame(step);
             }
             requestAnimationFrame(step);
         })();
     </script>
+
+    @*{{-- XỬ LÝ MODAL (ĐĂNG NHẬP/ĐĂNG KÝ) VÀ VALIDATION --}}*@
     <script>
-        // ===== AUTH MODALS HANDLERS (OPEN/CLOSE/SWITCH + VALIDATE) =====
         (function () {
             const btnLogin = document.getElementById('btnLogin');
             const btnRegister = document.getElementById('btnRegister');
@@ -456,7 +367,7 @@
                 });
             });
 
-            // Kiểm tra trùng mật khẩu (client-side nhẹ)
+            // Kiểm tra trùng mật khẩu và SĐT (client-side nhẹ)
             const regForm = document.getElementById('registerForm');
             const pass = document.getElementById('regPassword');
             const confirm = document.getElementById('regConfirm');
@@ -490,4 +401,5 @@
             attachToggle(document.getElementById('regConfirm'));
         })();
     </script>
+}
 }

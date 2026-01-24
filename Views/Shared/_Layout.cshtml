@@ -1,25 +1,125 @@
-﻿<!DOCTYPE html>
+﻿@*
+    Sử dụng Session để kiểm tra trạng thái đăng nhập và hiển thị UI phù hợp.
+    LƯU Ý: Nếu bạn sử dụng FormsAuthentication, nên kiểm tra qua User.Identity.IsAuthenticated.
+*@
+@{
+    // Lấy thông tin người dùng từ Session
+    var isLoggedIn = Session["Username"] != null;
+    var fullName = Session["FullName"]?.ToString() ?? Session["Username"]?.ToString() ?? "Bạn";
+
+    // Logic trích xuất tên gọi và tên viết tắt (Không cần thay đổi)
+    var firstName = fullName.Trim().Split(' ').Last();
+    var initials = string.Join("", fullName.Trim().Split(' ').Where(w => !string.IsNullOrWhiteSpace(w)).Select(w => w[0])).ToUpper();
+    initials = initials.Length >= 2 ? initials.Substring(0, 2) : initials.PadRight(2, '?');
+}
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] - Anneiry</title>
-
     <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" type="text/css" />
+    @* Thêm liên kết đến jQuery và Bootstrap (hoặc thư viện JS/CSS chính của bạn) nếu cần *@
 </head>
 <body>
+
     <header>
-        <!-- Đặt menu, logo, thanh điều hướng ở đây nếu có -->
+        <div class="container">
+            <nav>
+                <div class="logo"><a href="/"><span>A</span>nneiry</a></div>
+                <div class="nav-right">
+                    <div class="nav-links">
+                        <a href="#tour">Tour</a>
+                        <a href="#care">Chăm sóc KH</a>
+                        <a href="#reviews">Đánh giá</a>
+                        <a href="#destinations">Điểm đến</a>
+                    </div>
+
+                    <div class="auth" id="authArea">
+                        @if (isLoggedIn)
+                        {
+                            <div class="user-wrap" id="userWrap" data-open="false">
+                                <button id="userBtn" type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false">
+                                    <span class="avatar" aria-hidden="true">@initials</span>
+                                    <span class="hello">Xin chào, <strong>@firstName</strong></span>
+                                    <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                                <ul id="userMenu" class="user-menu" role="menu">
+                                    <li><a role="menuitem" href="#account">Tài khoản</a></li>
+                                    <li>
+                                        <form action="@Url.Action("Logout", "Home")" method="post" style="padding:0;margin:0;">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" role="menuitem" class="btn-logout">Đăng xuất</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a id="btnLogin" role="button" href="javascript:void(0)" class="btn">Đăng nhập</a>
+                            <a id="btnRegister" role="button" href="javascript:void(0)" class="btn">Đăng ký</a>
+                        }
+                    </div>
+
+                </div>
+            </nav>
+        </div>
     </header>
 
+    @* KHỐI HIỂN THỊ THÔNG BÁO (TempData) *@
+    <div class="message-area container">
+        @* Hiển thị thông báo Đăng ký Lỗi/Thành công *@
+        @if (TempData["RegisterError"] != null)
+        {
+            <div class="alert alert-error" role="alert">@TempData["RegisterError"]</div>
+        }
+        @if (TempData["RegisterSuccess"] != null)
+        {
+            <div class="alert alert-success" role="alert">@TempData["RegisterSuccess"]</div>
+        }
+
+        @* Hiển thị thông báo Đăng nhập Lỗi *@
+        @if (TempData["LoginError"] != null)
+        {
+            <div class="alert alert-error" role="alert">@TempData["LoginError"]</div>
+        }
+    </div>
+
     <main role="main">
-        @RenderBody()   <!-- 💡 BẮT BUỘC có dòng này -->
+        @RenderBody()
     </main>
 
-    <footer>
-        © 2025 TravelX. Thiết kế mẫu trang chủ.
-    </footer>
-
     @RenderSection("Scripts", required: false)
+
+    <script>
+        // Logic đóng mở menu user chip (Không cần thay đổi nhiều)
+        const wrap = document.getElementById('userWrap');
+        const btn = document.getElementById('userBtn');
+
+        function setOpen(open) {
+            wrap?.setAttribute('data-open', String(open));
+            btn?.setAttribute('aria-expanded', String(open));
+        }
+
+        if (btn && wrap) {
+            btn.addEventListener('click', () => {
+                const cur = wrap.getAttribute('data-open') === 'true';
+                setOpen(!cur);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrap) return;
+                if (!wrap.contains(e.target)) setOpen(false);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') setOpen(false);
+            });
+        }
+    </script>
 </body>
 </html>

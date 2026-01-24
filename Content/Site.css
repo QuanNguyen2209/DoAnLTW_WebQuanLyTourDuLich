@@ -632,3 +632,74 @@ footer {
         border: none;
         border-radius: 0
     }
+
+/* ===== USER CHIP (hiển thị sau khi đăng nhập) ===== */
+.user-wrap {
+    position: relative
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    line-height: 1;
+}
+
+    .user-chip .avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .user-chip .hello {
+        font-size: 14px;
+        color: var(--text)
+    }
+
+    .user-chip .chev {
+        width: 16px;
+        height: 16px;
+        opacity: .7
+    }
+
+.user-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    min-width: 180px;
+    padding: 6px;
+    list-style: none;
+    margin: 0;
+    display: none;
+}
+
+.user-wrap[data-open="true"] .user-menu {
+    display: block
+}
+
+.user-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+    .user-menu li a:hover {
+        background: #f1f5f9
+    }
